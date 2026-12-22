@@ -104,13 +104,6 @@
     };
 
     reelVideos.forEach((video) => {
-      const card = video.closest(".footer-insta-card");
-      const posterUrl = video.getAttribute("poster");
-      if (card && posterUrl) {
-        card.style.backgroundImage = `url("${posterUrl}")`;
-        card.style.backgroundSize = "cover";
-        card.style.backgroundPosition = "center";
-      }
       const markReady = () => video.classList.add("is-ready");
       video.addEventListener("loadeddata", markReady, { once: true });
       video.addEventListener("playing", markReady, { once: true });

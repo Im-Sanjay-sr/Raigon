@@ -233,6 +233,9 @@
 
   // Keyboard navigation
   window.addEventListener("keydown", (e) => {
+    if (document.querySelector(".frame-detail-backdrop:not([hidden]), .policy-modal-backdrop:not([hidden])")) {
+      return;
+    }
     if (e.key === "ArrowRight") nextSlide();
     if (e.key === "ArrowLeft") prevSlide();
   });
@@ -525,7 +528,7 @@
       meta: "11.3K Followers • Custom Frames India",
       quote:
         "Collect moments, not things — Premium Korean-Imported Frames & 1,000+ homes transformed across Kerala! Order your custom wall frame today. #RaigonArt",
-      poster: "assets/Slide-1.jpg",
+      poster: "assets/Slide-1.jpeg",
       videoSrc: "assets/Video-1.mp4",
       reelUrl:
         "https://www.instagram.com/reel/Dgka58MhOpE/?utm_source=ig_web_copy_link",
@@ -537,7 +540,7 @@
       meta: "Kochi • 82K Followers",
       quote:
         "We specify Raigon Art frames for every residential project in Kerala. Their backlit LED lotus murals and bespoke brass trims always steal the show! #RaigonArt",
-      poster: "assets/Slide-4.jpg",
+      poster: "assets/Slide-4.jpeg",
       videoSrc: "assets/Video-2.mp4",
       reelUrl: "https://www.instagram.com/raigon_art/reels/",
       badgeTitle: "5.0 ★ Architect Choice",
@@ -548,7 +551,7 @@
       meta: "Bengaluru • 230K Followers",
       quote:
         "My go-to wall art gallery! Ordered their 6-piece botanical collage set with shatterproof acrylic — packed safely and delivered right on schedule. #RaigonArt",
-      poster: "assets/Slide-3.jpg",
+      poster: "assets/Slide-3.jpeg",
       videoSrc: "assets/Video-3.mp4",
       reelUrl: "https://www.instagram.com/raigon_art/reels/",
       badgeTitle: "5.0 ★ Verified Home Décor",
@@ -559,7 +562,7 @@
       meta: "Dubai Export • 110K Followers",
       quote:
         "Imported 40+ Kerala Kathakali murals and carved polyresin frames from Raigon Art Gallery for our Dubai showroom. Export packing was flawless! #RaigonArt",
-      poster: "assets/Slide-2.jpg",
+      poster: "assets/Slide-2.jpeg",
       videoSrc: "assets/Video-4.mp4",
       reelUrl: "https://www.instagram.com/raigon_art/reels/",
       badgeTitle: "5.0 ★ Global Export Partner",
@@ -570,7 +573,7 @@
       meta: "Trivandrum • 64K Followers",
       quote:
         "Dropped by Kollamkonam Junction for one MDF family tree collage frame and walked out with three! Best craftsmanship & framing prices in Kerala. #RaigonArt",
-      poster: "assets/Slide-3.jpg",
+      poster: "assets/Slide-3.jpeg",
       videoSrc: "assets/Video-5.mp4",
       reelUrl: "https://www.instagram.com/raigon_art/reels/",
       badgeTitle: "5.0 ★ Walk-In Customer",
@@ -609,7 +612,7 @@
       (item, idx) => `
       <article class="reel-review-card" data-reel-idx="${idx}">
         <div class="reel-media-pane">
-          <img class="reel-poster-motion" src="${item.poster}" width="1600" height="${item.poster === "assets/Slide-1.jpg" ? "640" : "600"}" alt="${item.handle} Raigon Art Reel" loading="lazy" decoding="async" draggable="false" />
+          <img class="reel-poster-motion" src="${item.poster}" width="1600" height="${item.poster === "assets/Slide-1.jpeg" ? "640" : "600"}" alt="${item.handle} Raigon Art Reel" loading="lazy" decoding="async" draggable="false" />
           ${item.videoSrc
           ? `<video class="reel-video-el" data-src="${item.videoSrc}" poster="${item.poster}" playsinline autoplay muted loop preload="none" onerror="this.remove()"></video>`
           : ""
@@ -1030,6 +1033,251 @@
     );
     backToTopBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Showcase Card Frame Specification Modal
+  const SHOWCASE_ORDER = [
+    "custom-frames",
+    "imported-frames",
+    "photo-gifts",
+    "leather-canvas",
+    "wall-art",
+    "wholesale-frames",
+  ];
+
+  const SPEC_ICONS = [
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>',
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3H3v18h18V3z"/><path d="M3 9h4M3 15h4M9 3v4M15 3v4"/></svg>',
+    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>',
+  ];
+
+  const SHOWCASE_FRAME_DETAILS = {
+    "custom-frames": {
+      eyebrow: "CUSTOM FRAMING STUDIO",
+      title: "Custom Photo Frames",
+      titleHtml: "Custom Photo <em>Frames</em>",
+      pricePill: "From ₹990 • Custom Sizes",
+      img: "assets/Slide-3.jpeg",
+      desc: "Precision-mitred custom frames tailored to portraits, certificates, wedding memories, and modern home interiors with archival acid-free mat boards.",
+      specs: [
+        { label: "Frame Materials", value: "Seasoned Kerala Teak, Pine Wood, MDF & Aluminium" },
+        { label: "Glass & Glazing", value: "2mm Clear Float Glass, Non-Reflective & Acrylic" },
+        { label: "Sizes & Mounting", value: "A4, A3, 12x18\", 24x36\" & Custom Inch Sizing" },
+        { label: "Studio Turnaround", value: "2–4 Working Days • Ready-to-Hang Hardware" },
+      ],
+    },
+    "imported-frames": {
+      eyebrow: "KOREAN & HANDMADE COLLECTION",
+      title: "Handmade Imported Frames",
+      titleHtml: "Handmade Imported <em>Frames</em>",
+      pricePill: "From ₹1,690 • Premium Moulding",
+      img: "assets/Slide-4.jpeg",
+      desc: "Architectural Korean-imported PS and hand-finished polyresin profiles engineered for heirloom durability, zero warping, and sharp gallery corners.",
+      specs: [
+        { label: "Frame Materials", value: "Korean-Imported Moulding & Carved Polyresin" },
+        { label: "Glass & Protection", value: "UV-Filtered Gallery Glass • Moisture-Sealed Back" },
+        { label: "Ideal Formats", value: "Quotes Frames, Modern Arts & Living Room Sets" },
+        { label: "Dispatch & Export", value: "Foam Corner Crating • India & Overseas Delivery" },
+      ],
+    },
+    "photo-gifts": {
+      eyebrow: "BESPOKE KEEPSAKES",
+      title: "Personalized Photo Gifts",
+      titleHtml: "Personalized Photo <em>Gifts</em>",
+      pricePill: "From ₹990 • Gift Ready",
+      img: "assets/Slide-4.jpeg",
+      desc: "Multi-photo collage layouts, tree frames, and illuminated keepsake boxes crafted with archival prints for anniversaries, weddings, and milestone gifting.",
+      specs: [
+        { label: "Frame Materials", value: "Layered MDF Wood, Clear Acrylic & LED Trim" },
+        { label: "Print Finish", value: "Waterproof Satin & Textured Metallic Photo Print" },
+        { label: "Popular Layouts", value: "5-Grid Collage, Family Tree & 3D Keepsake Box" },
+        { label: "Packaging", value: "Shock-Proof Gift Box • Express Kerala Shipping" },
+      ],
+    },
+    "leather-canvas": {
+      eyebrow: "TEXTURED RELIEF & FINE CANVAS",
+      title: "Leather Embossed & Canvas",
+      titleHtml: "Leather Embossed &amp; <em>Canvas</em>",
+      pricePill: "From ₹2,190 • Handcrafted",
+      img: "assets/Slide-1.jpeg",
+      desc: "Deep-relief handcrafted leather embossed wall art paired alongside archival museum-grade stretched canvas framed in floating wooden borders.",
+      specs: [
+        { label: "Art Mediums", value: "Hand-Embossed Leather & 380GSM Cotton Canvas" },
+        { label: "Outer Framing", value: "Float-Mount Solid Teak & Hand-Rubbed Gold Leaf" },
+        { label: "Standard Dimensions", value: "16x24\", 24x36\", 36x48\" & Custom Panoramic" },
+        { label: "Surface Care", value: "UV-Protected Matte Coat • Fade-Resistant Finish" },
+      ],
+    },
+    "wall-art": {
+      eyebrow: "HERITAGE & FINE ART",
+      title: "Wall Art & Artwork",
+      titleHtml: "Wall Art &amp; <em>Artwork</em>",
+      pricePill: "From ₹1,499 • Devotional & Modern",
+      img: "assets/Slide-2.jpeg",
+      desc: "Curated Kerala Mural Paintings, Raja Ravi Varma classic reproductions, Modern Abstracts, and serene Hindu, Christian, Muslim & Buddha wall art.",
+      specs: [
+        { label: "Art Categories", value: "Mural Paintings, Raja Ravi Varma & Indian Traditional" },
+        { label: "Lighting Options", value: "Optional Warm Backlit LED Halo Integration" },
+        { label: "Frame Moulding", value: "Carved Antique Borders & Hand-Polished Timber" },
+        { label: "Curation Support", value: "Custom Interior Color Matching in Showroom" },
+      ],
+    },
+    "wholesale-frames": {
+      eyebrow: "B2B, STUDIOS & EXPORT",
+      title: "Wholesale & Retail Frames",
+      titleHtml: "Wholesale &amp; Retail <em>Frames</em>",
+      pricePill: "Studio Tier Rates • MOQ Flexible",
+      img: "assets/Slide-3.jpeg",
+      desc: "Direct manufacturer pricing for photo studios, interior designers, hospitality projects, and retail dealers across Kerala, India, and New Zealand.",
+      specs: [
+        { label: "Supply Range", value: "Length Mouldings, Pre-Cut Frames & Finished Sets" },
+        { label: "Core Stock", value: "Korean PS, Solid Teak, Polyresin, MDF & Glass" },
+        { label: "Custom Branding", value: "Uniform Project Sizing & Architect Specification" },
+        { label: "Global Logistics", value: "Export-Grade Wooden Crates & Bulk Dispatch" },
+      ],
+    },
+  };
+
+  const detailBackdrop = document.getElementById("frameDetailModalBackdrop");
+  const detailDialog = detailBackdrop && detailBackdrop.querySelector(".frame-detail-dialog");
+  const detailContentEl = document.getElementById("frameDetailContent");
+  const detailCloseBtn = document.getElementById("frameDetailClose");
+  const detailPrevBtn = document.getElementById("frameDetailPrev");
+  const detailNextBtn = document.getElementById("frameDetailNext");
+  const detailCounterEl = document.getElementById("frameDetailCounter");
+  const detailImgEl = document.getElementById("frameDetailImg");
+  const detailPriceText = document.getElementById("frameDetailPriceText");
+  const detailEyebrow = document.getElementById("frameDetailEyebrow");
+  const detailTitle = document.getElementById("frameDetailTitle");
+  const detailDesc = document.getElementById("frameDetailDesc");
+  const detailSpecs = document.getElementById("frameDetailSpecs");
+  const detailWaLink = document.getElementById("frameDetailWaLink");
+  const showcaseCards = document.querySelectorAll(".showcase-card[data-frame-detail]");
+
+  if (detailBackdrop && detailTitle && showcaseCards.length) {
+    let lastShowcaseTrigger = null;
+    let activeKey = "custom-frames";
+
+    const updateWaHref = (data) => {
+      if (!detailWaLink || !data) return;
+      const waMsg = encodeURIComponent(
+        `*RAIGON ART GALLERY — FRAME DETAILS INQUIRY*\n` +
+          `*Collection:* ${data.title}\n` +
+          `*Materials:* ${data.specs[0].value}\n\n` +
+          `Please share custom sizing options, exact pricing, and availability.`
+      );
+      detailWaLink.href = `https://wa.me/919747099559?text=${waMsg}`;
+    };
+
+    const populateFrameDetail = (key, animateSwap) => {
+      const data = SHOWCASE_FRAME_DETAILS[key];
+      if (!data) return;
+      activeKey = key;
+      const idx = SHOWCASE_ORDER.indexOf(key);
+      if (detailCounterEl && idx !== -1) {
+        detailCounterEl.textContent = `0${idx + 1} / 0${SHOWCASE_ORDER.length}`;
+      }
+
+      const applyData = () => {
+        if (detailImgEl) {
+          detailImgEl.src = data.img;
+          detailImgEl.alt = `${data.title} — Raigon Art Gallery`;
+        }
+        if (detailPriceText) detailPriceText.textContent = data.pricePill;
+        if (detailEyebrow) detailEyebrow.textContent = data.eyebrow;
+        detailTitle.innerHTML = data.titleHtml || data.title;
+        if (detailDesc) detailDesc.textContent = data.desc;
+
+        if (detailSpecs) {
+          detailSpecs.innerHTML = data.specs
+            .map(
+              (s, sIdx) => `
+              <div class="frame-spec-box">
+                <span class="frame-spec-icon" aria-hidden="true">${SPEC_ICONS[sIdx % SPEC_ICONS.length]}</span>
+                <div>
+                  <span class="frame-spec-label">${s.label}</span>
+                  <span class="frame-spec-value">${s.value}</span>
+                </div>
+              </div>`
+            )
+            .join("");
+        }
+
+        updateWaHref(data);
+      };
+
+      if (animateSwap && detailContentEl) {
+        detailContentEl.classList.add("is-switching");
+        setTimeout(() => {
+          applyData();
+          detailContentEl.classList.remove("is-switching");
+        }, 160);
+      } else {
+        applyData();
+      }
+    };
+
+    const closeFrameDetailModal = () => {
+      detailBackdrop.classList.remove("is-open");
+      setTimeout(() => {
+        detailBackdrop.hidden = true;
+      }, 240);
+      document.body.style.overflow = "";
+      if (lastShowcaseTrigger && typeof lastShowcaseTrigger.focus === "function") {
+        lastShowcaseTrigger.focus();
+      }
+      lastShowcaseTrigger = null;
+    };
+
+    const openFrameDetailModal = (key, triggerEl) => {
+      if (!SHOWCASE_FRAME_DETAILS[key]) return;
+      lastShowcaseTrigger = triggerEl || document.activeElement;
+      populateFrameDetail(key, false);
+      detailBackdrop.hidden = false;
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          detailBackdrop.classList.add("is-open");
+          if (detailDialog) detailDialog.focus();
+        });
+      });
+    };
+
+    const stepShowcase = (delta) => {
+      const idx = SHOWCASE_ORDER.indexOf(activeKey);
+      const nextIdx = (idx + delta + SHOWCASE_ORDER.length) % SHOWCASE_ORDER.length;
+      populateFrameDetail(SHOWCASE_ORDER[nextIdx], true);
+    };
+
+    showcaseCards.forEach((card) => {
+      const key = card.getAttribute("data-frame-detail");
+      card.addEventListener("click", (e) => {
+        const viewBtn = card.querySelector("[data-frame-detail-btn]");
+        if (e.target.closest("[data-frame-detail-btn]")) {
+          e.stopPropagation();
+        }
+        openFrameDetailModal(key, viewBtn || card);
+      });
+    });
+
+    if (detailPrevBtn) detailPrevBtn.addEventListener("click", () => stepShowcase(-1));
+    if (detailNextBtn) detailNextBtn.addEventListener("click", () => stepShowcase(1));
+
+    if (detailCloseBtn) {
+      detailCloseBtn.addEventListener("click", closeFrameDetailModal);
+    }
+
+    detailBackdrop.addEventListener("click", (e) => {
+      if (e.target === detailBackdrop) closeFrameDetailModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (detailBackdrop.hidden) return;
+      if (e.key === "Escape") closeFrameDetailModal();
+      else if (e.key === "ArrowLeft") stepShowcase(-1);
+      else if (e.key === "ArrowRight") stepShowcase(1);
     });
   }
 })();

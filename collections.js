@@ -6,6 +6,14 @@
 
   const CATEGORY_LABELS = {
     frames: "Photo Frames",
+    quotes: "Quotes Frames",
+    modern: "Modern Arts",
+    imported: "Handmade Imported Frames",
+    traditional: "Indian Traditional",
+    murals: "Mural Paintings",
+    ravivarma: "Raja Ravi Varma Paintings",
+    leather: "Leather Embossed",
+    canvas: "Canvas",
     shadow: "3D Shadow Boxes",
     wall: "Wall Art & Murals",
     materials: "Frame Materials",
@@ -22,6 +30,7 @@
     hindu: "Hindu",
     christian: "Christian",
     muslim: "Muslim",
+    buddha: "Buddha",
     artwork: "Art Work & 3D",
   };
 
@@ -116,7 +125,7 @@
       price: "₹5,990",
       priceNum: 5990,
       badges: ["New", "Popular"],
-      img: "assets/Slide-4.jpg",
+      img: "assets/Slide-4.jpeg",
     },
     {
       name: "Botanical 6-Frame Gallery",
@@ -130,7 +139,186 @@
       oldPrice: "₹5,499",
       priceNum: 4299,
       badges: ["Best Sale"],
-      img: "assets/Slide-3.jpg",
+      img: "assets/Slide-3.jpeg",
+    },
+    {
+      name: "Inspire Typography Quote Frame",
+      category: "quotes",
+      theme: "artwork",
+      highlights: ["new", "popular"],
+      finishes: ["black", "gold"],
+      swatches: ["#1c1c1c", "#d4a843"],
+      material: "Matte Minimal Profile • Archival Quote Print",
+      price: "₹1,390",
+      priceNum: 1390,
+      badges: ["New", "Popular"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.16))">
+          <rect x="42" y="32" width="136" height="196" rx="4" fill="#1C1C1C"/>
+          <rect x="52" y="42" width="116" height="176" fill="#FAF7F2"/>
+          <rect x="64" y="54" width="92" height="152" stroke="#D4A843" stroke-width="1.4" fill="#FFFFFF"/>
+          <path d="M84 96C84 88 90 83 96 83V91C92 91 91 94 91 96H96V106H84V96ZM104 96C104 88 110 83 116 83V91C112 91 111 94 111 96H116V106H104V96Z" fill="#1C1C1C"/>
+          <path d="M78 124H142M82 136H138M90 148H130" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"/>
+          <path d="M96 170H124" stroke="#C4933F" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Horizon Abstract Modern Art",
+      category: "modern",
+      theme: "artwork",
+      highlights: ["popular", "hot"],
+      finishes: ["gold", "black"],
+      swatches: ["#d4a843", "#1c1c1c"],
+      material: "Gallery Float Frame • Textured Modern Art",
+      price: "₹3,290",
+      priceNum: 3290,
+      badges: ["Popular"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.16))">
+          <rect x="40" y="34" width="140" height="192" rx="4" fill="#C4933F"/>
+          <rect x="49" y="43" width="122" height="174" fill="#FFFFFF"/>
+          <rect x="59" y="53" width="102" height="154" fill="#F2ECE1"/>
+          <circle cx="122" cy="98" r="22" fill="#D46A4E"/>
+          <path d="M59 156C78 134 102 140 122 152C138 162 150 154 161 144V207H59V156Z" fill="#2A4747"/>
+          <path d="M74 128C96 112 126 118 148 136" stroke="#1C1C1C" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Handmade Imported Leaf Frame",
+      category: "imported",
+      theme: "artwork",
+      highlights: ["new", "hot"],
+      finishes: ["gold"],
+      swatches: ["#d4a843", "#b98a44"],
+      material: "Handcrafted Imported Moulding • Museum Glass",
+      price: "₹3,690",
+      priceNum: 3690,
+      badges: ["High Demand"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.18))">
+          <rect x="38" y="30" width="144" height="200" rx="8" fill="#B98A44"/>
+          <rect x="46" y="38" width="128" height="184" rx="5" stroke="#F3D778" stroke-width="2.5"/>
+          <rect x="56" y="48" width="108" height="164" fill="#FAF7F0"/>
+          <rect x="66" y="58" width="88" height="144" fill="#EDE4D5"/>
+          <circle cx="110" cy="130" r="28" stroke="#8C5E3C" stroke-width="2" fill="#D4A843" fill-opacity="0.24"/>
+          <path d="M110 108V152M88 130H132" stroke="#8C5E3C" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Indian Traditional Kathakali Frame",
+      category: "traditional",
+      theme: "hindu",
+      highlights: ["popular", "sale"],
+      finishes: ["teak", "gold"],
+      swatches: ["#7d4e2d", "#d4a843"],
+      material: "Carved Kerala Teak • Traditional Heritage Print",
+      price: "₹2,890",
+      oldPrice: "₹3,490",
+      priceNum: 2890,
+      badges: ["Best Sale", "Popular"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.16))">
+          <rect x="42" y="32" width="136" height="196" rx="4" fill="#6F4427"/>
+          <rect x="52" y="42" width="116" height="176" fill="#FFF8EA"/>
+          <rect x="62" y="52" width="96" height="156" fill="#21352C"/>
+          <circle cx="110" cy="112" r="28" fill="#D4A843"/>
+          <circle cx="110" cy="118" r="18" fill="#3B8754"/>
+          <path d="M90 144C96 164 124 164 130 144" stroke="#E8C66D" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="110" cy="88" r="5" fill="#CF2E2E"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Kerala Temple Mural Painting",
+      category: "murals",
+      theme: "hindu",
+      highlights: ["new", "hot"],
+      finishes: ["teak", "gold"],
+      swatches: ["#7d4e2d", "#cf2e2e"],
+      material: "Authentic Mural Palette • Solid Teak Frame",
+      price: "₹6,490",
+      priceNum: 6490,
+      badges: ["New", "High Demand"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.18))">
+          <rect x="40" y="32" width="140" height="196" rx="4" fill="#7D4E2D"/>
+          <rect x="50" y="42" width="120" height="176" fill="#F8E7C9"/>
+          <rect x="60" y="52" width="100" height="156" fill="#C9733B"/>
+          <circle cx="110" cy="124" r="34" fill="#F3C14B" stroke="#7D261D" stroke-width="2.5"/>
+          <path d="M88 156C96 138 124 138 132 156" stroke="#2D5A43" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="116" r="14" fill="#2D5A43"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Raja Ravi Varma Heritage Frame",
+      category: "ravivarma",
+      theme: "hindu",
+      highlights: ["sale", "popular", "hot"],
+      finishes: ["gold"],
+      swatches: ["#b98a44", "#7d4e2d"],
+      material: "Royal Antique Gold Carved Border • Museum Print",
+      price: "₹4,950",
+      oldPrice: "₹5,990",
+      priceNum: 4950,
+      badges: ["Best Sale", "Popular"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.2))">
+          <rect x="38" y="30" width="144" height="200" rx="8" fill="#A67632"/>
+          <rect x="46" y="38" width="128" height="184" rx="5" stroke="#EAD09B" stroke-width="2.5"/>
+          <rect x="56" y="48" width="108" height="164" fill="#2B1E1A"/>
+          <ellipse cx="110" cy="112" rx="22" ry="26" fill="#E3B98D"/>
+          <path d="M78 188C82 154 94 142 110 142C126 142 138 154 142 188H78Z" fill="#9E2A2B"/>
+          <path d="M90 148C100 158 120 158 130 148" stroke="#F3D778" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Royal Leather Embossed Frame",
+      category: "leather",
+      theme: "artwork",
+      highlights: ["hot", "popular"],
+      finishes: ["teak", "gold"],
+      swatches: ["#5c3a21", "#d4a843"],
+      material: "Deep Relief Leather Embossed Art • Teak Frame",
+      price: "₹5,490",
+      priceNum: 5490,
+      badges: ["High Demand"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.18))">
+          <rect x="42" y="32" width="136" height="196" rx="4" fill="#4A2E1B"/>
+          <rect x="52" y="42" width="116" height="176" fill="#D4A843" fill-opacity="0.22"/>
+          <rect x="60" y="50" width="100" height="160" fill="#5C3A21" stroke="#C4933F" stroke-width="1.5"/>
+          <circle cx="110" cy="122" r="28" fill="#8C5E3C" stroke="#E8C66D" stroke-width="2"/>
+          <path d="M110 100C118 112 118 132 110 144C102 132 102 112 110 100Z" fill="#E8C66D"/>
+          <path d="M84 176H136" stroke="#D4A843" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Stretched Museum Canvas Print",
+      category: "canvas",
+      theme: "artwork",
+      highlights: ["new", "sale"],
+      finishes: ["teak", "black"],
+      swatches: ["#7d4e2d", "#1c1c1c"],
+      material: "Archival Cotton Canvas • Floating Wood Border",
+      price: "₹2,190",
+      oldPrice: "₹2,690",
+      priceNum: 2190,
+      badges: ["Best Sale"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.14))">
+          <rect x="44" y="34" width="132" height="192" rx="3" fill="#7D4E2D"/>
+          <rect x="52" y="42" width="116" height="176" fill="#FAF8F4"/>
+          <rect x="58" y="48" width="104" height="164" fill="#DCE6E3"/>
+          <path d="M58 164L92 122L120 150L142 130L162 156V212H58V164Z" fill="#3E615B"/>
+          <circle cx="132" cy="86" r="14" fill="#E8B85D"/>
+        </g>
+      </svg>`,
     },
     {
       name: "Mihrab Gold Arch Frame",
@@ -177,6 +365,56 @@
           <circle cx="110" cy="114" r="22" stroke="#D4A843" stroke-width="2"/>
           <path d="M112 99C103 102 98 111 101 120C104 128 113 132 121 128C114 128 109 122 109 114C109 107 113 102 118 100C116 99 114 99 112 99Z" fill="#D4A843"/>
           <path d="M88 158H132M96 168H124" stroke="#F7E363" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Serene Buddha Gold Frame",
+      category: "frames",
+      theme: "buddha",
+      highlights: ["new", "popular"],
+      finishes: ["gold"],
+      swatches: ["#d4a843", "#7d4e2d"],
+      material: "Brushed Gold Border • Zen Canvas Mount",
+      price: "₹2,490",
+      priceNum: 2490,
+      badges: ["New", "Popular"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.16))">
+          <rect x="42" y="32" width="136" height="196" rx="4" fill="#C4933F"/>
+          <rect x="52" y="42" width="116" height="176" fill="#FAF7F0"/>
+          <rect x="62" y="52" width="96" height="156" fill="#2A241E"/>
+          <circle cx="110" cy="108" r="30" fill="#E8C66D" fill-opacity="0.22" stroke="#E8C66D" stroke-width="1.5"/>
+          <circle cx="110" cy="102" r="10" fill="#E8C66D"/>
+          <path d="M104 91C104 87 116 87 116 91" stroke="#E8C66D" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M92 146C92 128 99 116 110 116C121 116 128 128 128 146H92Z" fill="#E8C66D"/>
+          <path d="M78 164C86 154 134 154 142 164C132 172 88 172 78 164Z" fill="#D4A843"/>
+          <path d="M94 176C100 183 120 183 126 176" stroke="#E8C66D" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+    },
+    {
+      name: "Zen Lotus Buddha Mural",
+      category: "wall",
+      theme: "buddha",
+      highlights: ["sale", "hot"],
+      finishes: ["teak", "gold"],
+      swatches: ["#7d4e2d", "#d4a843"],
+      material: "Solid Teak • Warm Meditation Backlight",
+      price: "₹3,190",
+      oldPrice: "₹3,890",
+      priceNum: 3190,
+      badges: ["Best Sale", "High Demand"],
+      svg: `<svg viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="drop-shadow(0 16px 24px rgba(0,0,0,0.16))">
+          <rect x="44" y="34" width="132" height="192" rx="4" fill="#6F4427"/>
+          <rect x="54" y="44" width="112" height="172" fill="#FFFDF8"/>
+          <rect x="64" y="54" width="92" height="152" fill="#1E2C28"/>
+          <circle cx="110" cy="112" r="34" fill="#F3D778" fill-opacity="0.18"/>
+          <circle cx="110" cy="100" r="9.5" fill="#F3D778"/>
+          <path d="M88 148C89 126 98 115 110 115C122 115 131 126 132 148H88Z" fill="#F3D778"/>
+          <path d="M80 164C92 152 128 152 140 164C128 174 92 174 80 164Z" fill="#C9973E"/>
+          <path d="M84 182H136" stroke="#F3D778" stroke-width="2" stroke-linecap="round"/>
         </g>
       </svg>`,
     },
@@ -740,8 +978,8 @@
       "assets/Frame-1 (4).jpg": [556, 725],
       "assets/Frame-1 (5).jpg": [562, 672],
       "assets/Frame-1 (6).jpg": [522, 610],
-      "assets/Slide-3.jpg": [1600, 600],
-      "assets/Slide-4.jpg": [1600, 600],
+      "assets/Slide-3.jpeg": [1600, 600],
+      "assets/Slide-4.jpeg": [1600, 600],
     };
 
     grid.setAttribute("data-view", state.viewMode);
